@@ -1,6 +1,10 @@
 package br.com.automacao;
 
+/**
+ * Representa o portao da garagem e seu estado de movimento.
+ */
 public class GarageDoor {
+    /** Estados usados na simulacao do portao. */
     public enum State {
         OPEN, CLOSED, STOPPED
     }

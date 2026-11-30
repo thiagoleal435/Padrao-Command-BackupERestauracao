@@ -1,5 +1,8 @@
 package br.com.automacao;
 
+/**
+ * Representa o controle de seguranca nos estados armado e desarmado.
+ */
 public class SecurityControl {
     private boolean armed;
 

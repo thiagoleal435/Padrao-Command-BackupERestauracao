@@ -1,5 +1,8 @@
 package br.com.automacao;
 
+/**
+ * Representa a banheira e controla circulacao, jatos e temperatura.
+ */
 public class HotTub {
     private boolean circulating;
     private boolean jetsOn;

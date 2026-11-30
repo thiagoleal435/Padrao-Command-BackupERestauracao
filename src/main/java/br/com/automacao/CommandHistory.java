@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Mantem os comandos executados e grava ou reaplica seu historico em disco.
+ */
 public class CommandHistory {
     private final Path file;
     private final SmartHome receiver;
@@ -32,6 +35,9 @@ public class CommandHistory {
         }
     }
 
+    /**
+     * Grava o historico completo por substituicao atomica quando suportada pelo sistema.
+     */
     public void store() throws IOException {
         Path target = file.toAbsolutePath();
         Path parent = target.getParent();
@@ -51,6 +57,9 @@ public class CommandHistory {
         }
     }
 
+    /**
+     * Reconstrui os comandos do arquivo e executa-os em ordem no receptor atual.
+     */
     public int load() throws IOException {
         commands.clear();
         if (!Files.exists(file)) {

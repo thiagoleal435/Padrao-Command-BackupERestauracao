@@ -4,7 +4,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Objects;
 
+/**
+ * Encapsula uma acao de dispositivo e seus argumentos para execucao e persistencia.
+ */
 public class SmartHomeCommand implements Command {
+    /** Acoes disponiveis para os dispositivos da residencia. */
     public enum Action {
         SOUND_ON,
         SOUND_OFF,
@@ -88,6 +92,9 @@ public class SmartHomeCommand implements Command {
         return action.name() + "\t" + encodedArgument;
     }
 
+    /**
+     * Recria um comando a partir de uma linha persistida e associa o receptor ativo.
+     */
     public static SmartHomeCommand fromRecord(SmartHome receiver, String record) {
         String[] fields = record.split("\t", -1);
         if (fields.length != 2) {

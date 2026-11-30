@@ -1,6 +1,10 @@
 package br.com.automacao;
 
+/**
+ * Representa o ventilador de teto e permite selecionar uma de suas velocidades.
+ */
 public class CeilingFan {
+    /** Velocidades possiveis, incluindo o estado desligado. */
     public enum Speed {
         OFF, LOW, MEDIUM, HIGH
     }

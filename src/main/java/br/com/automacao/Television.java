@@ -1,5 +1,8 @@
 package br.com.automacao;
 
+/**
+ * Representa a televisao e mantem seu estado de energia, canal e volume.
+ */
 public class Television {
     private boolean on;
     private int inputChannel = 1;

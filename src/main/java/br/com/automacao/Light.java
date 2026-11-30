@@ -1,5 +1,8 @@
 package br.com.automacao;
 
+/**
+ * Representa uma luz que pode ser ligada ou desligada.
+ */
 public class Light {
     private boolean on;
 

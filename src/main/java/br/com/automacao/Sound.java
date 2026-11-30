@@ -1,5 +1,8 @@
 package br.com.automacao;
 
+/**
+ * Representa o aparelho de som, incluindo alimentacao, fonte selecionada e volume.
+ */
 public class Sound {
     private boolean on;
     private String source = "nenhuma";

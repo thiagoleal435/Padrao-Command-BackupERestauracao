@@ -1,5 +1,8 @@
 package br.com.automacao;
 
+/**
+ * Fachada que agrupa os dispositivos controlados e permite consultar seu estado conjunto.
+ */
 public class SmartHome {
     private final Sound sound = new Sound();
     private final Television television = new Television();

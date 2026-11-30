@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
+/**
+ * Ponto de entrada que configura a residencia e demonstra sua recuperacao apos uma pane.
+ */
 public class Main {
     public static void main(String[] args) throws IOException {
         Path historyFile = args.length == 0
@@ -12,6 +15,7 @@ public class Main {
         SmartHome configuredHome = new SmartHome();
         CommandHistory history = new CommandHistory(historyFile, configuredHome);
 
+        // A sequencia exercita as operacoes disponiveis; o estado final depende da ordem.
         List<Command> setup = List.of(
                 command(configuredHome, SmartHomeCommand.Action.SOUND_ON),
                 command(configuredHome, SmartHomeCommand.Action.SOUND_SET_CD),
@@ -67,6 +71,7 @@ public class Main {
         return new SmartHomeCommand(home, action);
     }
 
+    /** Cria um comando que precisa carregar um valor, como volume, canal ou temperatura. */
     private static Command command(SmartHome home, SmartHomeCommand.Action action, int value) {
         return new SmartHomeCommand(home, action, Integer.toString(value));
     }
