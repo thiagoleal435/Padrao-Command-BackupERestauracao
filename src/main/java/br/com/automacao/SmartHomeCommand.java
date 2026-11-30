@@ -112,7 +112,17 @@ public class SmartHomeCommand implements Command {
                     requiresArgument ? "Esta acao exige um valor." : "Esta acao nao aceita um valor.");
         }
         if (requiresArgument) {
-            parseArgument();
+            int value = parseArgument();
+            if ((action == Action.SOUND_SET_VOLUME || action == Action.TV_SET_VOLUME)
+                    && (value < 0 || value > 100)) {
+                throw new IllegalArgumentException("O volume deve estar entre 0 e 100.");
+            }
+            if (action == Action.TV_SET_INPUT_CHANNEL && value < 1) {
+                throw new IllegalArgumentException("O canal deve ser maior que zero.");
+            }
+            if (action == Action.HOT_TUB_SET_TEMPERATURE && (value < 15 || value > 40)) {
+                throw new IllegalArgumentException("A temperatura deve estar entre 15 e 40 graus.");
+            }
         }
     }
 
