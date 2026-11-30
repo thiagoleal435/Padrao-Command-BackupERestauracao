@@ -2,3 +2,4 @@
 out/
 target/
 data/*.tmp
+data/*.commands

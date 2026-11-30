@@ -38,5 +38,14 @@ explique a evolucao da solucao.
 
 ## Execucao
 
-Requer Java 17 ou superior. A compilacao e a execucao da demonstracao serao
-documentadas junto com a implementacao.
+Requer Java 17 ou superior. No PowerShell, na raiz do projeto:
+
+```powershell
+javac -d out (Get-ChildItem src\main\java -Recurse -Filter *.java | ForEach-Object { $_.FullName })
+java -cp out br.com.automacao.Main
+```
+
+O programa registra cada acao em `data/residencia.commands`, imprime o estado
+configurado e cria uma nova residencia para simular a pane. O historico e
+reaplicado e os estados antes e depois sao comparados. Para usar outro arquivo,
+informe seu caminho como argumento ao executar `Main`.
